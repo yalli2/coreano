@@ -21,12 +21,20 @@
 
 ---
 
+## 0. 도메인 없이 먼저 열기 (지금 바로)
+
+1. 저장소 **Settings → Pages → Source: GitHub Actions**
+2. **Actions → Deploy hablemoscoreano.com → Run workflow**
+3. 몇 분 뒤 **https://yalli2.github.io/coreano/** 에서 사이트·강의실·결제(데모)가 모두 동작합니다.
+   - yalli2.github.io는 이미 Firebase 허용 도메인이라 로그인도 됩니다.
+   - 도메인을 사서 아래 1단계를 하면 같은 사이트가 www.hablemoscoreano.com 으로 옮겨집니다(코드 수정 없음).
+
 ## 1. 도메인 구입·연결 (GitHub Pages)
 
 1. 도메인 업체(가비아, Cloudflare, Namecheap 등)에서 `hablemoscoreano.com` 구입
 2. 이 폴더를 GitHub `yalli2/coreano` 저장소에 올리기 (공개 저장소)
 3. 저장소 **Settings → Pages → Source: GitHub Actions** 선택
-4. **Settings → Pages → Custom domain**: `www.hablemoscoreano.com` 입력 → 저장, *Enforce HTTPS* 체크
+4. (도메인 구입 후) **Settings → Pages → Custom domain**: `www.hablemoscoreano.com` 입력 → 저장, *Enforce HTTPS* 체크
 5. 도메인 업체 DNS 설정
    | 종류 | 이름 | 값 |
    |---|---|---|
@@ -75,7 +83,7 @@ Firebase 콘솔 → ⚙ 프로젝트 설정 → **서비스 계정** → *새 �
    | `PAYPAL_CLIENT_ID` | Text | 4단계 Client ID |
    | `PAYPAL_SECRET` | **Secret** | 4단계 Secret |
    | `GCP_SA_JSON` | **Secret** | 5단계 JSON 파일 내용 전체 붙여넣기 |
-   | `ALLOWED_ORIGINS` | Text | `https://www.hablemoscoreano.com,https://hablemoscoreano.com` |
+   | `ALLOWED_ORIGINS` | Text | `https://yalli2.github.io,https://www.hablemoscoreano.com,https://hablemoscoreano.com` |
 4. Worker 주소(예: `https://hablemoscoreano-pay.아이디.workers.dev`)를 브라우저로 열어 `{"ok":true,...}`가 나오면 성공
 
 ## 7. 사이트 설정 마무리 — `assets/config.js`

@@ -9,4 +9,4 @@ compatibility_date = "2026-11-01"
 [vars]
 PAYPAL_ENV = "sandbox"            # 테스트가 끝나면 "live"로 변경
 PAYPAL_CLIENT_ID = ""             # PayPal 앱 Client ID (sandbox/live에 맞게)
-ALLOWED_ORIGINS = "https://www.hablemoscoreano.com,https://hablemoscoreano.com"
+ALLOWED_ORIGINS = "https://yalli2.github.io,https://www.hablemoscoreano.com,https://hablemoscoreano.com"

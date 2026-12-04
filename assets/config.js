@@ -30,8 +30,9 @@ window.HC_CONFIG = {
 
   /* ⑤ 강의 파일 위치 — GitHub Actions가 coreano_basico를 /curso/ 에 복사해 함께 배포합니다.
         나중에 영상을 Cloudflare R2 등으로 옮기면 videoBase만 바꾸세요. */
-  courseBase: "/curso/",
-  videoBase: "/curso/video/",
+  /*    root는 사이트 첫 주소를 자동으로 찾습니다 — yalli2.github.io/coreano/ 와 www.hablemoscoreano.com/ 둘 다 동작 */
+  courseBase: "curso/",
+  videoBase: "curso/video/",
 
   /* ⑥ 판매자 정보 (전자상거래법 표시 — 빈 칸은 화면에 표시되지 않습니다) */
   seller: {
@@ -48,3 +49,12 @@ window.HC_CONFIG = {
   refundDays: 7,
   refundMaxLessons: 3
 };
+
+/* 사이트 루트 자동 계산: assets/config.js 위치에서 두 단계 위 = 사이트 첫 주소 */
+(function () {
+  var C = window.HC_CONFIG, s = document.currentScript;
+  var root = s && s.src ? s.src.replace(/assets\/config\.js.*$/, "") : "/";
+  C.root = root;
+  if (!/^(https?:)?\/\//.test(C.courseBase)) C.courseBase = root + C.courseBase;
+  if (!/^(https?:)?\/\//.test(C.videoBase)) C.videoBase = root + C.videoBase;
+})();
