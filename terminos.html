@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Términos, reembolsos y privacidad · Hablemos Coreano</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./"><span class="mk">한</span>Hablemos Coreano</a><a class="btn btn-ghost enter" style="margin-left:auto" href="./">← Volver</a></div></header>
+<article class="page">
+  <h1>Términos, reembolsos y privacidad</h1>
+  <p style="color:var(--mute)">Última actualización: diciembre de 2026</p>
+
+  <h2>1. Quién vende</h2>
+  <p>El curso «Coreano Básico» de Hablemos Coreano lo ofrece <b id="sname"></b>, Corea del Sur. Contacto: <a id="smail"></a>.</p>
+
+  <h2>2. Qué compras</h2>
+  <p>Una licencia personal e intransferible para ver las 16 videoclases y usar la práctica interactiva durante el periodo elegido (3 o 12 meses, contados desde el día de la compra). El acceso queda unido a la cuenta (Google o correo) con la que compraste. Compartir la cuenta, descargar o redistribuir los videos y materiales no está permitido.</p>
+
+  <h2>3. Pago</h2>
+  <p>El precio se muestra en dólares estadounidenses (USD) e incluye todo; tu banco o PayPal pueden aplicar su propio tipo de cambio. Es un pago único: no hay suscripción ni cobros automáticos. El pago lo procesa PayPal; nunca recibimos ni guardamos los datos de tu tarjeta. Si vuelves a comprar antes de que termine tu periodo, los días nuevos se suman a los que te queden.</p>
+
+  <h2>4. Reembolsos</h2>
+  <p>Si el curso no es para ti, te devolvemos el 100 % del pago si lo pides dentro de los <b data-refund-days>7</b> días siguientes a la compra y has visto como máximo <b data-refund-lessons>3</b> lecciones. Escribe a <a class="mail"></a> indicando el correo de tu cuenta y el número de pedido. El reembolso se hace por PayPal al mismo medio de pago y el acceso se desactiva.</p>
+
+  <h2>5. Funcionamiento</h2>
+  <p>El curso funciona en navegadores actuales (Chrome, Safari, Edge, Firefox). La práctica de pronunciación usa el micrófono y el reconocimiento de voz del navegador; su disponibilidad depende de tu dispositivo. Haremos lo posible por mantener el servicio disponible, pero puede haber interrupciones breves por mantenimiento.</p>
+
+  <h2>6. Privacidad</h2>
+  <p>Guardamos solo lo necesario para darte acceso: tu correo, tu nombre (si lo indicas), el plan comprado, la fecha de fin de acceso y el número de pedido. Para iniciar sesión usamos Firebase Authentication (Google). PayPal trata los datos del pago según su propia política de privacidad. Registramos visitas al curso (fecha, página y navegador) para mantener la seguridad del acceso. Tu avance en las lecciones se guarda solo en tu navegador. No vendemos ni compartimos tus datos con terceros con fines publicitarios. Puedes pedir que borremos tu cuenta escribiendo a <a class="mail"></a>.</p>
+
+  <h2>7. Contenido</h2>
+  <p>Los videos, textos, ejercicios y diseño son material original © DAINEDU. Todos los derechos reservados.</p>
+</article>
+<script src="assets/config.js"></script>
+<script>
+(function () {
+  var C = window.HC_CONFIG, S = C.seller;
+  document.getElementById("sname").textContent = S.name + (S.ceo ? " (representante: " + S.ceo + ")" : "");
+  document.querySelectorAll("#smail,.mail").forEach(function (a) { a.textContent = S.email; a.href = "mailto:" + S.email; });
+  document.querySelectorAll("[data-refund-days]").forEach(function (e) { e.textContent = C.refundDays; });
+  document.querySelectorAll("[data-refund-lessons]").forEach(function (e) { e.textContent = C.refundMaxLessons; });
+})();
+</script>
+</body>
+</html>

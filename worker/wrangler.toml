@@ -1,0 +1,12 @@
+name = "hablemoscoreano-pay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 공개해도 되는 값만 여기에 둡니다. PAYPAL_SECRET, GCP_SA_JSON은 반드시
+#   npx wrangler secret put PAYPAL_SECRET
+#   npx wrangler secret put GCP_SA_JSON
+# 또는 Cloudflare 대시보드의 Secret으로 넣으세요.
+[vars]
+PAYPAL_ENV = "sandbox"            # 테스트가 끝나면 "live"로 변경
+PAYPAL_CLIENT_ID = ""             # PayPal 앱 Client ID (sandbox/live에 맞게)
+ALLOWED_ORIGINS = "https://www.hablemoscoreano.com,https://hablemoscoreano.com"

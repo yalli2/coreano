@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Gracias por tu compra! · Hablemos Coreano</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./"><span class="mk">한</span>Hablemos Coreano</a></div></header>
+<div class="page">
+  <div class="card center" id="box">
+    <div class="hand" style="font-size:40px;color:var(--red)">감사합니다!</div>
+    <h1 style="font-size:34px">¡Gracias por tu compra!</h1>
+    <p class="lead" id="msg">Tu acceso ya está activo.</p>
+    <div id="extra"></div>
+    <p style="margin:26px 0 8px"><a class="btn btn-pri" href="aula/">Entrar al aula ahora →</a></p>
+    <p style="color:var(--mute);font-size:14px;margin:14px 0 0">Guarda esta dirección: <b>www.hablemoscoreano.com/aula</b><br>PayPal te envió el recibo por correo. ¿Dudas? <a href="mailto:admin@dainedu.net">admin@dainedu.net</a></p>
+  </div>
+</div>
+<script src="assets/config.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  if (q.get("demo")) {
+    document.getElementById("msg").innerHTML = "Esto es una <b>demostración</b>: no se hizo ningún pago ni se activó acceso.";
+    return;
+  }
+  var em = q.get("email"), hasta = q.get("hasta"), ped = q.get("pedido");
+  document.getElementById("msg").innerHTML = "El curso quedó guardado en la cuenta <b>" + esc(em) + "</b>" + (hasta ? ", con acceso hasta el <b>" + esc(hasta) + "</b>." : ".");
+  document.getElementById("extra").innerHTML =
+    '<div class="au-msg au-ok" style="text-align:left;margin-top:18px">👉 Entra siempre con esa misma cuenta (Google o correo). Si creaste la cuenta con tu correo, primero confirma el enlace que te enviamos.</div>' +
+    (ped ? '<p style="font-size:13px;color:var(--mute);margin-top:12px">N.º de pedido: ' + esc(ped) + "</p>" : "");
+})();
+</script>
+</body>
+</html>

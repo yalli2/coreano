@@ -1,0 +1,48 @@
+# 사이트 + coreano_basico(강의 영상·학습 사이트)를 함께 www.hablemoscoreano.com 에 배포합니다.
+# - main에 push할 때, 매일 새벽 3시(KST), 또는 Actions 탭에서 수동 실행할 때 동작
+# - coreano_basico 저장소를 /curso/ 폴더로 복사하므로, 강의를 고치면 다음 배포 때 자동 반영됩니다.
+name: Deploy hablemoscoreano.com
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [coreano-updated]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: yalli2/coreano_basico
+          path: _curso
+      - name: Assemble site
+        run: |
+          mkdir -p _site/curso
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_curso' --exclude '_site' --exclude 'worker' --exclude '*.md' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'README.md' _curso/ _site/curso/
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

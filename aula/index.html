@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula · Hablemos Coreano</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.aula{display:grid;grid-template-columns:320px 1fr;gap:26px;padding:26px 0 70px;align-items:start}
+.side{position:sticky;top:86px;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:18px;max-height:calc(100vh - 110px);overflow:auto}
+.prog{margin:2px 0 14px}
+.prog .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .4s}
+.prog small{color:var(--ink2);font-size:13px}
+.side h4{font:700 12px/1 var(--kr);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:16px 4px 8px}
+.li{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr 22px;gap:8px;align-items:center;width:100%;cursor:pointer;padding:9px 8px;border-radius:10px;font-size:14px;line-height:1.3}
+.li:hover{background:#fff}
+.li.on{background:#fff;box-shadow:inset 3px 0 0 var(--red)}
+.li .n{font:600 20px/1 var(--hand);color:var(--mute);text-align:center}
+.li .k{display:block;font:700 12.5px/1.3 var(--kr);color:var(--red)}
+.li .ck{color:var(--green);font-weight:800;text-align:center}
+.player{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow)}
+.player video{width:100%;height:100%}
+.info{margin-top:20px}
+.info .k{font:800 26px/1.2 var(--kr);color:var(--red);margin-top:6px}
+.info h1{font-size:30px}
+.info .sub{color:var(--ink2);margin:8px 0 18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.tools a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tools a:hover{border-color:var(--ink2)}
+.tools b{display:block;margin-top:6px}.tools small{color:var(--ink2)}
+.me{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:14px;color:var(--ink2)}
+.me button{all:unset;cursor:pointer;text-decoration:underline}
+.gate{max-width:460px;margin:50px auto}
+@media(max-width:900px){.aula{grid-template-columns:1fr}.side{position:static;max-height:none;order:2}.tools{grid-template-columns:1fr}.me .mail{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><span class="mk">한</span>Hablemos Coreano</a><div class="me" id="me"></div></div></header>
+
+<div class="wrap">
+  <div id="gate" class="gate"><div class="card"><div class="spin"></div></div></div>
+  <div id="aula" class="aula" hidden>
+    <aside class="side" aria-label="Lecciones">
+      <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><small id="ptext"></small></div>
+      <div id="list"></div>
+    </aside>
+    <main>
+      <div class="player"><video id="vid" controls playsinline preload="metadata"></video></div>
+      <div class="info">
+        <span class="eyebrow" id="lnum"></span>
+        <h1 id="ltitle"></h1>
+        <div class="k" id="lko"></div>
+        <p class="sub" id="lsub"></p>
+        <div class="acts">
+          <a class="btn btn-pri" id="practice" target="_blank" rel="noopener">✍️ Practicar esta lección</a>
+          <button class="btn btn-ghost" id="mark">✓ Marcar como vista</button>
+          <button class="btn btn-ghost btn-sm" id="prev">← Anterior</button>
+          <button class="btn btn-ghost btn-sm" id="next">Siguiente →</button>
+        </div>
+        <p style="color:var(--mute);font-size:14px;margin-top:14px">Consejo: mira el video y luego abre la práctica — escucharás, hablarás, leerás y escribirás lo que acabas de aprender.</p>
+      </div>
+      <div class="tools">
+        <a id="t-tabla" target="_blank" rel="noopener">🔤<b>Tabla del hangul</b><small>Todas las sílabas con sonido</small></a>
+        <a id="t-escribir" target="_blank" rel="noopener">✍️<b>Taller de escritura</b><small>Escribe tu nombre en coreano</small></a>
+        <a id="t-vocab" target="_blank" rel="noopener">🃏<b>Vocabulario</b><small>Tarjetas de las 196 palabras</small></a>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/aula.js"></script>
+</body>
+</html>
